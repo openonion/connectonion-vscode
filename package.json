@@ -1,0 +1,83 @@
+{
+  "name": "connectonion",
+  "displayName": "ConnectOnion CLI",
+  "description": "Run ConnectOnion co CLI commands, diagnose setup and link AI agent skills in VS Code.",
+  "version": "1.0.0",
+  "publisher": "openonion",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": "https://github.com/openonion/connectonion-vscode.git",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "connectonion",
+    "ai agent",
+    "agent skills",
+    "cli",
+    "claude code"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "connectonion.run",
+        "category": "ConnectOnion",
+        "title": "Run command"
+      },
+      {
+        "command": "connectonion.doctor",
+        "category": "ConnectOnion",
+        "title": "Doctor"
+      },
+      {
+        "command": "connectonion.link",
+        "category": "ConnectOnion",
+        "title": "Link skills"
+      },
+      {
+        "command": "connectonion.init",
+        "category": "ConnectOnion",
+        "title": "Init"
+      },
+      {
+        "command": "connectonion.terminal",
+        "category": "ConnectOnion",
+        "title": "Open terminal"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node18 --external:vscode --outfile=dist/extension.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "minimatch": "11.0.22"
+  }
+}
